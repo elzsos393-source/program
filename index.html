@@ -6,46 +6,47 @@
 <title>WhatsApp AWCO | شركة مياه الشرب بالإسكندرية</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:linear-gradient(135deg,#eaf4fb,#e6f7f5 55%,#f3eafd);color:#16324a;font-size:18px}
-header{background:#fff;border-bottom:6px solid #0b6fa4;box-shadow:0 4px 18px #0b6fa422;padding:14px 28px}
+body{margin:0;font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:linear-gradient(135deg,#e8f2f9,#e2f4f1);color:#16324a;font-size:18px}
+header{background:#fff;border-bottom:6px solid #075985;box-shadow:0 4px 18px #07598522;padding:12px 28px}
 .head{display:flex;align-items:center;justify-content:space-between;gap:20px;max-width:1500px;margin:auto}
-.logo{width:190px;text-align:center}
-.logo img{width:105px;height:105px;object-fit:contain}
-.wa{width:92px;height:92px;margin:auto;border-radius:30px;background:linear-gradient(145deg,#25d366,#128c7e);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 22px #128c7e55;transform:rotate(-3deg)}
-.wa svg{width:62px;height:62px;fill:#fff}
-.wa-name{font-weight:900;color:#075e54;font-size:21px;margin-top:7px;direction:ltr}
+.logo{width:210px;text-align:center}
+.logo img{width:155px;height:155px;object-fit:contain}
+.wa{width:68px;height:68px;margin:auto;border-radius:22px;background:linear-gradient(145deg,#25d366,#128c7e);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 18px #128c7e44;transform:rotate(-3deg)}
+.wa svg{width:46px;height:46px;fill:#fff}
+.wa-name{font-weight:900;color:#075e54;font-size:17px;margin-top:6px;direction:ltr}
 .title{text-align:center;flex:1}
 .title h1{margin:0;color:#075985;font-size:38px}
-.title h2{margin:6px 0 0;color:#0f766e;font-size:27px}
-.title h3{margin:5px 0 0;color:#6d28d9;font-size:23px}
+.title h2{margin:6px 0 0;color:#0e7490;font-size:27px}
+.title h3{margin:5px 0 0;color:#0f766e;font-size:23px}
 .wrap{max-width:1500px;margin:20px auto;padding:0 22px 35px}
 .tabs{display:flex;gap:12px;margin-bottom:16px}
-.tabs button{flex:1;padding:15px;border:2px solid #0b6fa4;background:#fff;color:#075985;border-radius:14px;font-size:21px;font-weight:900;cursor:pointer}
+.tabs button{flex:1;padding:15px;border:2px solid #075985;background:#fff;color:#075985;border-radius:14px;font-size:21px;font-weight:900;cursor:pointer}
 .tabs button.active{background:linear-gradient(90deg,#075985,#0f766e);color:#fff}
-.card{background:#ffffffee;border-radius:20px;padding:24px;box-shadow:0 8px 25px #16324a1c;border-top:7px solid #14b8a6}
+.card{background:#ffffffee;border-radius:20px;padding:24px;box-shadow:0 8px 25px #16324a1c;border-top:7px solid #0f766e}
 .card h2{margin:0 0 18px;color:#075985;font-size:28px}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .wide{grid-column:span 2}
-.full{grid-column:1/-1}
 label{display:block;font-weight:900;margin-bottom:6px;color:#24465f}
-input,select,textarea{width:100%;padding:13px 14px;border:2px solid #cbd5e1;border-radius:12px;font-size:19px;font-family:inherit;background:#f8fafc;outline:none}
-input:focus,select:focus,textarea:focus{border-color:#7c3aed;background:#fff;box-shadow:0 0 0 4px #7c3aed22}
+input,select{width:100%;padding:13px 14px;border:2px solid #bcd6e6;border-radius:12px;font-size:19px;font-family:inherit;background:#f4f9fc;outline:none}
+input:focus,select:focus{border-color:#0f766e;background:#fff;box-shadow:0 0 0 4px #0f766e22}
 .hidden{display:none!important}
-.save{width:100%;margin-top:20px;padding:16px;border:0;border-radius:14px;background:linear-gradient(90deg,#075985,#0f766e,#7c3aed);color:#fff;font-size:23px;font-weight:900;cursor:pointer}
+.save{width:100%;margin-top:20px;padding:16px;border:0;border-radius:14px;background:linear-gradient(90deg,#075985,#0e7490,#0f766e);color:#fff;font-size:23px;font-weight:900;cursor:pointer}
 .filters{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
 .stats{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
-.stat{border-radius:17px;padding:20px 10px;text-align:center;color:#fff;background:linear-gradient(145deg,#075985,#0284c7)}
-.stat:nth-child(2){background:linear-gradient(145deg,#0f766e,#14b8a6)}
-.stat:nth-child(3){background:linear-gradient(145deg,#6d28d9,#a855f7)}
-.stat:nth-child(4){background:linear-gradient(145deg,#b45309,#f59e0b)}
-.stat:nth-child(5){background:linear-gradient(145deg,#be123c,#fb7185)}
+.stat{border-radius:17px;padding:20px 10px;text-align:center;color:#fff;background:linear-gradient(145deg,#0c4a6e,#075985)}
+.stat:nth-child(2){background:linear-gradient(145deg,#075985,#0284c7)}
+.stat:nth-child(3){background:linear-gradient(145deg,#0e7490,#0891b2)}
+.stat:nth-child(4){background:linear-gradient(145deg,#0f766e,#14b8a6)}
+.stat:nth-child(5){background:linear-gradient(145deg,#128c7e,#25d366)}
 .stat b{display:block;font-size:38px}
 .stat span{font-weight:900}
 table{width:100%;border-collapse:collapse;margin-top:20px;background:#fff}
-th,td{border:1px solid #dbeafe;padding:11px;text-align:center}
+th,td{border:1px solid #cfe3ef;padding:11px;text-align:center}
 th{background:#075985;color:#fff}
-.export{background:#15803d;color:#fff;border:0;padding:14px 24px;border-radius:12px;font-size:20px;font-weight:900;cursor:pointer}
-@media(max-width:900px){.grid,.filters{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}.head{gap:8px}.logo{width:110px}.logo img{width:72px;height:72px}.wa{width:66px;height:66px}.title h1{font-size:23px}.title h2{font-size:18px}.title h3{font-size:16px}}
+tbody tr:nth-child(even){background:#eef6fa}
+.serial{font-weight:900;color:#0f766e}
+.export{background:#0f766e;color:#fff;border:0;padding:14px 24px;border-radius:12px;font-size:20px;font-weight:900;cursor:pointer}
+@media(max-width:900px){.grid,.filters{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}.logo{width:120px}.logo img{width:95px;height:95px}.wa{width:52px;height:52px}.title h1{font-size:23px}.title h2{font-size:18px}.title h3{font-size:16px}}
 </style>
 </head>
 <body>
@@ -58,6 +59,7 @@ th{background:#075985;color:#fff}
 <div class="wrap">
 <div class="tabs">
 <button class="active" onclick="showPage('add',this)">تسجيل عميل جديد</button>
+<button onclick="showPage('list',this)">سجل العملاء</button>
 <button onclick="showPage('stats',this)">الإحصائيات</button>
 </div>
 
@@ -67,23 +69,28 @@ th{background:#075985;color:#fff}
 <div><label>اسم العميل</label><input id="name"></div>
 <div><label>التليفون</label><input id="phone" inputmode="tel"></div>
 <div><label>التاريخ</label><input id="date" type="date"></div>
-<div><label>نوع الخدمة</label><select id="service" onchange="toggleFields()">
-<option>استعلام</option><option>شكوى</option><option>طلب</option><option>إنشاء شكوى</option><option>خدمات أخرى</option>
-</select></div>
-
+<div><label>نوع الخدمة</label><select id="service" onchange="toggleFields()"><option>استعلام</option><option>شكوى</option><option>طلب</option><option>إنشاء شكوى</option><option>خدمات أخرى</option></select></div>
 <div id="box-account"><label>الحساب</label><input id="account"></div>
 <div id="box-complaint" class="hidden"><label>رقم الشكوى</label><input id="complaint"></div>
 <div id="box-request" class="hidden"><label>رقم الطلب</label><input id="request"></div>
 <div id="box-other" class="hidden"><label>خدمات أخرى</label><input id="other" placeholder="اكتبي نوع الخدمة"></div>
-
 <div><label>المنطقة</label><input id="region" placeholder="اكتبي المنطقة"></div>
 <div id="box-ctype"><label>نوع الشكوى</label><select id="ctype"><option>عادي</option><option>عاجل</option><option>معقد</option></select></div>
-<div><label>القسم المختص</label><select id="dept">
-<option>خدمة عملاء</option><option>متابعة</option><option>هندسة</option><option>تفتيش</option><option>اشتراكات</option><option>مراجعة</option><option>تسويات</option><option>عدادات</option><option>هندسة برونز</option>
-</select></div>
+<div><label>القسم المختص</label><select id="dept"><option>خدمة عملاء</option><option>متابعة</option><option>هندسة</option><option>تفتيش</option><option>اشتراكات</option><option>مراجعة</option><option>تسويات</option><option>عدادات</option><option>هندسة برونز</option></select></div>
 <div class="wide"><label>ملاحظات</label><input id="notes"></div>
 </div>
 <button class="save" onclick="save()">حفظ العميل</button>
+</section>
+
+<section id="page-list" class="card hidden">
+<h2>سجل العملاء</h2>
+<div class="filters">
+<div><label>اليوم</label><input id="listDate" type="date" onchange="renderList()"></div>
+<div><label>عرض</label><select id="listMode" onchange="renderList()"><option value="day">اليوم المختار بس</option><option value="all">كل الأيام</option></select></div>
+<div class="wide"><label>بحث برقم المسلسل أو الاسم أو التليفون</label><input id="listSearch" oninput="renderList()"></div>
+</div>
+<p><b>عدد العملاء المعروضين: <span id="listCount">0</span></b></p>
+<div style="overflow:auto"><table><thead><tr><th>م</th><th>التاريخ</th><th>اسم العميل</th><th>التليفون</th><th>الخدمة</th><th>الرقم</th><th>المنطقة</th><th>نوع الشكوى</th><th>القسم</th><th>ملاحظات</th></tr></thead><tbody id="listRows"></tbody></table></div>
 </section>
 
 <section id="page-stats" class="card hidden">
@@ -101,7 +108,7 @@ th{background:#075985;color:#fff}
 <div class="stat"><b id="s3">0</b><span>طلبات</span></div>
 <div class="stat"><b id="s4">0</b><span>خدمات أخرى</span></div>
 </div>
-<div style="overflow:auto"><table><thead><tr><th>التاريخ</th><th>اسم العميل</th><th>التليفون</th><th>الخدمة</th><th>الرقم</th><th>المنطقة</th><th>نوع الشكوى</th><th>القسم</th><th>ملاحظات</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div style="overflow:auto"><table><thead><tr><th>م</th><th>التاريخ</th><th>اسم العميل</th><th>التليفون</th><th>الخدمة</th><th>الرقم</th><th>المنطقة</th><th>نوع الشكوى</th><th>القسم</th><th>ملاحظات</th></tr></thead><tbody id="rows"></tbody></table></div>
 <br><button class="export" onclick="exportExcel()">تصدير Excel</button>
 </section>
 </div>
@@ -111,53 +118,30 @@ const API="https://script.google.com/macros/s/AKfycby6eenDUwUXQVCuKPST2xOFA8qRYL
 let data=[];
 const $=id=>document.getElementById(id);
 date.value=new Date().toISOString().slice(0,10);
+listDate.value=date.value;
 [...dept.options].forEach(o=>fdept.add(new Option(o.text,o.text)));
-
-function showPage(id,btn){document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');$('page-add').classList.toggle('hidden',id!=='add');$('page-stats').classList.toggle('hidden',id!=='stats');if(id==='stats')render()}
-function toggleFields(){
-let s=service.value;
-$('box-account').classList.toggle('hidden',s!=='استعلام');
-$('box-complaint').classList.toggle('hidden',!(s==='شكوى'||s==='إنشاء شكوى'));
-$('box-request').classList.toggle('hidden',s!=='طلب');
-$('box-other').classList.toggle('hidden',s!=='خدمات أخرى');
-$('box-ctype').classList.toggle('hidden',!(s==='استعلام'||s==='إنشاء شكوى'));
-}
-document.addEventListener('keydown',e=>{
-if(e.key!=='Enter'||e.target.tagName==='TEXTAREA')return;
-let fields=[...document.querySelectorAll('#page-add input,#page-add select')].filter(x=>x.offsetParent!==null);
-let i=fields.indexOf(e.target);
-if(i>-1){e.preventDefault();(fields[i+1]||document.querySelector('.save')).focus()}
-});
-async function load(){try{let r=await fetch(API);let j=await r.json();data=Array.isArray(j)?j:[]}catch(e){}render()}
+function showPage(id,btn){document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');['add','list','stats'].forEach(p=>$('page-'+p).classList.toggle('hidden',p!==id));if(id==='stats')render();if(id==='list')renderList()}
+function toggleFields(){let s=service.value;$('box-account').classList.toggle('hidden',s!=='استعلام');$('box-complaint').classList.toggle('hidden',!(s==='شكوى'||s==='إنشاء شكوى'));$('box-request').classList.toggle('hidden',s!=='طلب');$('box-other').classList.toggle('hidden',s!=='خدمات أخرى');$('box-ctype').classList.toggle('hidden',!(s==='استعلام'||s==='إنشاء شكوى'))}
+document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;let fields=[...document.querySelectorAll('#page-add input,#page-add select')].filter(x=>x.offsetParent!==null);let i=fields.indexOf(e.target);if(i>-1){e.preventDefault();(fields[i+1]||document.querySelector('.save')).focus()}});
+async function load(){try{let r=await fetch(API);let j=await r.json();data=Array.isArray(j)?j:[]}catch(e){}render();renderList()}
 async function save(){
 if(!name.value.trim()){alert('اكتبي اسم العميل');name.focus();return}
 let d={"التاريخ":date.value,"اسم العميل":name.value,"رقم التليفون":phone.value,"نوع الخدمة":service.value,"رقم الحساب":account.value,"رقم الشكوى":complaint.value,"رقم الطلب":request.value,"خدمات أخرى":other.value,"المنطقة":region.value,"نوع الشكوى":$('box-ctype').classList.contains('hidden')?'':ctype.value,"القسم المختص":dept.value,"ملاحظات":notes.value};
-data.push(d);render();
+data.push(d);render();renderList();
 try{await fetch(API,{method:'POST',mode:'no-cors',body:JSON.stringify(d)})}catch(e){}
-alert('تم الحفظ بنجاح');
+alert('تم الحفظ بنجاح، رقم العميل المسلسل: '+data.length);
 [name,phone,account,complaint,request,other,notes].forEach(x=>x.value='');name.focus();
 }
-function filtered(){
-let days={day:1,week:7,15:15,month:30,all:99999}[period.value];
-return data.filter(x=>{
-let t=new Date(x["التاريخ"]);let okDate=period.value==='all'||isNaN(t)||((Date.now()-t)/864e5<days);
-return okDate&&(!fservice.value||x["نوع الخدمة"]===fservice.value)&&(!fdept.value||x["القسم المختص"]===fdept.value)&&JSON.stringify(x).includes(search.value);
-});
+function rowHtml(x,i){return `<tr><td class="serial">${i+1}</td><td>${x["التاريخ"]||''}</td><td>${x["اسم العميل"]||''}</td><td>${x["رقم التليفون"]||''}</td><td>${x["نوع الخدمة"]==='خدمات أخرى'?(x["خدمات أخرى"]||'خدمات أخرى'):x["نوع الخدمة"]||''}</td><td>${x["رقم الحساب"]||x["رقم الشكوى"]||x["رقم الطلب"]||''}</td><td>${x["المنطقة"]||''}</td><td>${x["نوع الشكوى"]||''}</td><td>${x["القسم المختص"]||''}</td><td>${x["ملاحظات"]||''}</td></tr>`}
+function renderList(){
+let q=listSearch.value.trim();
+let f=data.map((x,i)=>({x,i})).filter(o=>(listMode.value==='all'||String(o.x["التاريخ"]).slice(0,10)===listDate.value)&&(!q||String(o.i+1)===q||JSON.stringify(o.x).includes(q)));
+listCount.textContent=f.length;
+listRows.innerHTML=f.length?f.map(o=>rowHtml(o.x,o.i)).join(''):'<tr><td colspan="10">لا يوجد عملاء في اليوم ده</td></tr>';
 }
-function render(){
-let f=filtered();
-total.textContent=f.length;
-s1.textContent=f.filter(x=>x["نوع الخدمة"]==='استعلام').length;
-s2.textContent=f.filter(x=>['شكوى','إنشاء شكوى'].includes(x["نوع الخدمة"])).length;
-s3.textContent=f.filter(x=>x["نوع الخدمة"]==='طلب').length;
-s4.textContent=f.filter(x=>x["نوع الخدمة"]==='خدمات أخرى').length;
-rows.innerHTML=f.slice().reverse().map(x=>`<tr><td>${x["التاريخ"]||''}</td><td>${x["اسم العميل"]||''}</td><td>${x["رقم التليفون"]||''}</td><td>${x["نوع الخدمة"]==='خدمات أخرى'?(x["خدمات أخرى"]||'خدمات أخرى'):x["نوع الخدمة"]||''}</td><td>${x["رقم الحساب"]||x["رقم الشكوى"]||x["رقم الطلب"]||''}</td><td>${x["المنطقة"]||''}</td><td>${x["نوع الشكوى"]||''}</td><td>${x["القسم المختص"]||''}</td><td>${x["ملاحظات"]||''}</td></tr>`).join('');
-}
-function exportExcel(){
-let f=filtered();let cols=["التاريخ","اسم العميل","رقم التليفون","نوع الخدمة","رقم الحساب","رقم الشكوى","رقم الطلب","خدمات أخرى","المنطقة","نوع الشكوى","القسم المختص","ملاحظات"];
-let csv='\ufeff'+cols.join(',')+'\n'+f.map(x=>cols.map(c=>`"${String(x[c]||'').replaceAll('"','""')}"`).join(',')).join('\n');
-let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='احصائيات-خدمة-العملاء.csv';a.click();
-}
+function filtered(){let days={day:1,week:7,15:15,month:30,all:99999}[period.value];return data.map((x,i)=>({x,i})).filter(o=>{let t=new Date(o.x["التاريخ"]);let ok=period.value==='all'||isNaN(t)||((Date.now()-t)/864e5<days);return ok&&(!fservice.value||o.x["نوع الخدمة"]===fservice.value)&&(!fdept.value||o.x["القسم المختص"]===fdept.value)&&JSON.stringify(o.x).includes(search.value)})}
+function render(){let f=filtered();total.textContent=f.length;s1.textContent=f.filter(o=>o.x["نوع الخدمة"]==='استعلام').length;s2.textContent=f.filter(o=>['شكوى','إنشاء شكوى'].includes(o.x["نوع الخدمة"])).length;s3.textContent=f.filter(o=>o.x["نوع الخدمة"]==='طلب').length;s4.textContent=f.filter(o=>o.x["نوع الخدمة"]==='خدمات أخرى').length;rows.innerHTML=f.slice().reverse().map(o=>rowHtml(o.x,o.i)).join('')}
+function exportExcel(){let f=filtered();let cols=["التاريخ","اسم العميل","رقم التليفون","نوع الخدمة","رقم الحساب","رقم الشكوى","رقم الطلب","خدمات أخرى","المنطقة","نوع الشكوى","القسم المختص","ملاحظات"];let csv='\ufeffم,'+cols.join(',')+'\n'+f.map(o=>(o.i+1)+','+cols.map(c=>`"${String(o.x[c]||'').replaceAll('"','""')}"`).join(',')).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='احصائيات-خدمة-العملاء.csv';a.click()}
 toggleFields();load();
 </script>
 </body>
