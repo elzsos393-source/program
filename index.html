@@ -178,3 +178,34 @@ toggleFields();load();
 </script>
 </body>
 </html>
+<style>
+html,body{overflow-x:hidden!important;width:100%!important}
+.top,header{background:linear-gradient(90deg,#7EC8F2,#DFF3FF 55%,#ffffff)!important;position:sticky!important;top:0!important;z-index:999!important;width:100%!important;box-shadow:0 3px 14px #0002!important}
+.top *,header *{color:#005BAC!important}
+.wrap{max-width:100%!important;width:100%!important}
+.statbox{background:#fff!important}
+.g1 b{color:#005BAC}.g2 b{color:#F9A11B}.g3 b{color:#EF6C00}.g4 b{color:#2E7D32}.g5 b{color:#0288D1}.g6 b{color:#C62828}.g7 b{color:#6A1B9A}.g8 b{color:#546E7A}
+.smallbtn{padding:5px 12px!important;font-size:14px!important;border-radius:12px!important}
+.waicon{display:inline-flex;width:38px;height:38px;border-radius:50%;background:#25D366;color:#fff!important;align-items:center;justify-content:center;font-size:21px;text-decoration:none;margin:4px;vertical-align:middle;box-shadow:0 2px 8px #0003}
+#exportBtn{width:100%;padding:12px;border:0;border-radius:16px;background:#005BAC;color:#fff;font:800 17px Cairo;cursor:pointer;margin-top:10px}
+</style>
+<script>
+function chic(){
+document.querySelectorAll('button').forEach(b=>{if(/تعديل|حذف/.test(b.innerText))b.classList.add('smallbtn')});
+document.querySelectorAll('.item,tr,li').forEach(el=>{
+let m=el.innerText.match(/01[0-9]{9}/);
+if(m&&!el.querySelector('.waicon')){
+let a=document.createElement('a');a.className='waicon';a.innerText='✆';a.target='_blank';
+a.href='https://wa.me/2'+m[0];el.appendChild(a);}});
+let list=document.getElementById('sec-list');
+if(list&&!document.getElementById('exportBtn')){
+let b=document.createElement('button');b.id='exportBtn';b.innerText='تصدير السجل Excel';
+b.onclick=()=>{let rows=[...document.querySelectorAll('.item')].map(x=>'"'+x.innerText.replace(/"/g,'""').replace(/\n/g,' | ')+'"');
+let blob=new Blob(['\ufeff'+rows.join('\n')],{type:'text/csv;charset=utf-8'});
+let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='clients.csv';a.click();};
+list.appendChild(b);}}
+new MutationObserver(chic).observe(document.body,{childList:true,subtree:true});chic();
+document.addEventListener('click',e=>{
+if(e.target.id==='saveBtn'){let p=document.getElementById('phone');
+if(p&&p.value&&document.body.innerText.includes(p.value)&&!confirm('الرقم ده متسجل قبل كده، أكمل حفظ؟')){e.preventDefault();e.stopImmediatePropagation();}}},true);
+</script>
