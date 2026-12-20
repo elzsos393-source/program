@@ -7,55 +7,56 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:linear-gradient(160deg,#dbeafe,#ccfbf1);color:#16324a;font-size:18px;min-height:100vh}
-header{background:linear-gradient(90deg,#082f49,#075985 45%,#0f766e);box-shadow:0 6px 24px #082f4955;padding:16px 28px;color:#fff}
+header{background:linear-gradient(90deg,#082f49,#075985 45%,#0f766e);box-shadow:0 6px 24px #082f4955;padding:10px 28px 12px;color:#fff}
 .head{display:flex;align-items:center;justify-content:space-between;gap:20px;max-width:1500px;margin:auto}
-.logo{width:240px;text-align:center}
-.logo-circle{width:225px;height:225px;margin:auto;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 28px #00000044;border:5px solid #ffffff88}
-.logo-circle img{width:205px;height:205px;object-fit:contain}
-.wa-circle{width:118px;height:118px;margin:auto;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 28px #00000044;border:4px solid #ffffff88}
-.wa{width:76px;height:76px;border-radius:24px;background:linear-gradient(145deg,#25d366,#128c7e);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 18px #128c7e66;transform:rotate(-3deg)}
-.wa svg{width:52px;height:52px;fill:#fff}
-.wa-name{font-weight:900;color:#fff;font-size:19px;margin-top:8px;direction:ltr;text-shadow:0 2px 6px #0006}
+.logo{width:190px;text-align:center}
+.logo-circle{width:158px;height:158px;margin:auto;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 10px 28px #00000044;border:5px solid #ffffff88}
+.logo-circle img{width:150px;height:150px;object-fit:contain;transform:scale(1.65)}
+.wa-circle{width:96px;height:96px;margin:auto;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 28px #00000044;border:4px solid #ffffff88}
+.wa{width:62px;height:62px;border-radius:20px;background:linear-gradient(145deg,#25d366,#128c7e);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 18px #128c7e66;transform:rotate(-3deg)}
+.wa svg{width:43px;height:43px;fill:#fff}
+.wa-name{font-weight:900;color:#fff;font-size:17px;margin-top:5px;direction:ltr;text-shadow:0 2px 6px #0006}
 .title{text-align:center;flex:1}
-.title h1{margin:0;font-size:42px;text-shadow:0 3px 10px #0007}
-.title h2{margin:8px 0 0;color:#bae6fd;font-size:29px}
-.title h3{margin:6px 0 0;color:#99f6e4;font-size:24px}
-.today{max-width:1500px;margin:14px auto 0;background:#ffffff2b;border:1px solid #ffffff55;border-radius:999px;padding:9px 22px;text-align:center;font-weight:900;font-size:20px;backdrop-filter:blur(4px)}
-.today b{color:#fde68a;font-size:24px}
-.wrap{max-width:1500px;margin:22px auto;padding:0 22px 35px}
-.tabs{display:flex;gap:12px;margin-bottom:16px}
-.tabs button{flex:1;padding:16px;border:2px solid #075985;background:#ffffffcc;color:#075985;border-radius:16px;font-size:22px;font-weight:900;cursor:pointer;transition:.2s}
+.title h1{margin:0;font-size:36px;text-shadow:0 3px 10px #0007}
+.title h2{margin:5px 0 0;color:#bae6fd;font-size:25px}
+.title h3{margin:4px 0 0;color:#99f6e4;font-size:21px}
+.today{max-width:1500px;margin:8px auto 0;background:#ffffff2b;border:1px solid #ffffff55;border-radius:999px;padding:6px 22px;text-align:center;font-weight:900;font-size:18px}
+.today b{color:#fde68a;font-size:21px}
+.wrap{max-width:1500px;margin:16px auto;padding:0 22px 30px}
+.tabs{display:flex;gap:12px;margin-bottom:14px}
+.tabs button{flex:1;padding:14px;border:2px solid #075985;background:#ffffffcc;color:#075985;border-radius:16px;font-size:21px;font-weight:900;cursor:pointer;transition:.2s;font-family:inherit}
 .tabs button:hover{transform:translateY(-2px)}
 .tabs button.active{background:linear-gradient(90deg,#075985,#0f766e);color:#fff;box-shadow:0 8px 20px #07598555;border-color:transparent}
-.card{background:#ffffffF2;border-radius:24px;padding:26px;box-shadow:0 12px 32px #16324a26;border-top:8px solid #0f766e}
-.card h2{margin:0 0 20px;color:#075985;font-size:29px}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{background:#ffffffF2;border-radius:24px;padding:22px 26px;box-shadow:0 12px 32px #16324a26;border-top:8px solid #0f766e}
+.card h2{margin:0 0 16px;color:#075985;font-size:27px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .wide{grid-column:span 2}
-label{display:block;font-weight:900;margin-bottom:6px;color:#24465f}
-input,select{width:100%;padding:13px 14px;border:2px solid #bcd6e6;border-radius:13px;font-size:19px;font-family:inherit;background:#f4f9fc;outline:none;transition:.15s}
+label{display:block;font-weight:900;margin-bottom:5px;color:#24465f}
+.req{color:#dc2626}
+input,select{width:100%;padding:12px 14px;border:2px solid #bcd6e6;border-radius:13px;font-size:19px;font-family:inherit;background:#f4f9fc;outline:none}
 input:focus,select:focus{border-color:#0f766e;background:#fff;box-shadow:0 0 0 4px #0f766e26}
 .hidden{display:none!important}
-.save{width:100%;margin-top:22px;padding:17px;border:0;border-radius:16px;background:linear-gradient(90deg,#075985,#0e7490,#0f766e);color:#fff;font-size:24px;font-weight:900;cursor:pointer;box-shadow:0 10px 22px #0f766e44;transition:.2s}
-.save:hover{transform:translateY(-2px);box-shadow:0 14px 26px #0f766e55}
+.save{width:100%;margin-top:18px;padding:15px;border:0;border-radius:16px;background:linear-gradient(90deg,#075985,#0e7490,#0f766e);color:#fff;font-size:23px;font-weight:900;cursor:pointer;box-shadow:0 10px 22px #0f766e44;font-family:inherit}
+.save:hover{transform:translateY(-2px)}
 .filters{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
 .stats{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
-.stat{border-radius:20px;padding:22px 10px;text-align:center;color:#fff;background:linear-gradient(145deg,#0c4a6e,#075985);box-shadow:0 8px 18px #16324a33}
+.stat{border-radius:20px;padding:20px 10px;text-align:center;color:#fff;background:linear-gradient(145deg,#0c4a6e,#075985);box-shadow:0 8px 18px #16324a33}
 .stat:nth-child(2){background:linear-gradient(145deg,#075985,#0284c7)}
 .stat:nth-child(3){background:linear-gradient(145deg,#0e7490,#06b6d4)}
 .stat:nth-child(4){background:linear-gradient(145deg,#0f766e,#14b8a6)}
 .stat:nth-child(5){background:linear-gradient(145deg,#128c7e,#25d366)}
-.stat b{display:block;font-size:44px}
+.stat b{display:block;font-size:42px}
 .stat span{font-weight:900}
-table{width:100%;border-collapse:collapse;margin-top:20px;background:#fff;border-radius:14px;overflow:hidden}
-th,td{border:1px solid #d7e8f2;padding:11px;text-align:center}
+table{width:100%;border-collapse:collapse;margin-top:18px;background:#fff}
+th,td{border:1px solid #d7e8f2;padding:10px;text-align:center}
 th{background:linear-gradient(90deg,#075985,#0e7490);color:#fff}
 tbody tr:nth-child(even){background:#eef6fa}
 tbody tr:hover{background:#dcf2ec}
 .serial span{display:inline-flex;width:36px;height:36px;border-radius:50%;background:linear-gradient(145deg,#0f766e,#14b8a6);color:#fff;font-weight:900;align-items:center;justify-content:center}
-.export{background:linear-gradient(90deg,#0f766e,#128c7e);color:#fff;border:0;padding:14px 26px;border-radius:13px;font-size:20px;font-weight:900;cursor:pointer;box-shadow:0 8px 18px #0f766e44}
+.export{background:linear-gradient(90deg,#0f766e,#128c7e);color:#fff;border:0;padding:13px 24px;border-radius:13px;font-size:19px;font-weight:900;cursor:pointer;font-family:inherit}
 #toast{position:fixed;top:24px;left:50%;transform:translate(-50%,-90px);background:linear-gradient(90deg,#128c7e,#25d366);color:#fff;padding:16px 34px;border-radius:999px;font-size:21px;font-weight:900;box-shadow:0 14px 34px #0005;transition:.35s;z-index:99}
 #toast.show{transform:translate(-50%,0)}
-@media(max-width:900px){.grid,.filters{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}.logo{width:130px}.logo-circle{width:118px;height:118px}.logo-circle img{width:106px;height:106px}.wa-circle{width:76px;height:76px}.wa{width:50px;height:50px}.wa svg{width:34px;height:34px}.title h1{font-size:23px}.title h2{font-size:18px}.title h3{font-size:16px}}
+@media(max-width:900px){.grid,.filters{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}.logo{width:110px}.logo-circle{width:100px;height:100px}.logo-circle img{width:95px;height:95px}.wa-circle{width:70px;height:70px}.wa{width:46px;height:46px}.wa svg{width:32px;height:32px}.title h1{font-size:21px}.title h2{font-size:16px}.title h3{font-size:14px}}
 </style>
 </head>
 <body>
@@ -67,18 +68,16 @@ tbody tr:hover{background:#dcf2ec}
 </div>
 <div class="today">عملاء اليوم: <b id="todayCount">0</b> &nbsp;|&nbsp; إجمالي العملاء: <b id="allCount">0</b></div>
 </header>
-
 <div class="wrap">
 <div class="tabs">
-<button class="active" onclick="showPage('add',this)">تسجيل عميل جديد</button>
-<button onclick="showPage('list',this)">سجل العملاء</button>
-<button onclick="showPage('stats',this)">الإحصائيات</button>
+<button class="active" onclick="showPage('add',this)">➕ تسجيل عميل جديد</button>
+<button onclick="showPage('list',this)">📒 سجل العملاء</button>
+<button onclick="showPage('stats',this)">📊 الإحصائيات</button>
 </div>
-
 <section id="page-add" class="card">
 <h2>تسجيل عميل جديد</h2>
 <div class="grid">
-<div><label>اسم العميل</label><input id="name"></div>
+<div><label>اسم العميل <span class="req">*</span></label><input id="custName"></div>
 <div><label>التليفون</label><input id="phone" inputmode="tel"></div>
 <div><label>التاريخ</label><input id="date" type="date"></div>
 <div><label>نوع الخدمة</label><select id="service" onchange="toggleFields()"><option>استعلام</option><option>شكوى</option><option>طلب</option><option>إنشاء شكوى</option><option>خدمات أخرى</option></select></div>
@@ -93,7 +92,6 @@ tbody tr:hover{background:#dcf2ec}
 </div>
 <button class="save" onclick="save()">حفظ العميل</button>
 </section>
-
 <section id="page-list" class="card hidden">
 <h2>سجل العملاء</h2>
 <div class="filters">
@@ -103,8 +101,8 @@ tbody tr:hover{background:#dcf2ec}
 </div>
 <p><b>عدد العملاء المعروضين: <span id="listCount">0</span></b></p>
 <div style="overflow:auto"><table><thead><tr><th>م</th><th>التاريخ</th><th>اسم العميل</th><th>التليفون</th><th>الخدمة</th><th>الرقم</th><th>المنطقة</th><th>نوع الشكوى</th><th>القسم</th><th>ملاحظات</th></tr></thead><tbody id="listRows"></tbody></table></div>
+<br><button class="export" onclick="window.print()">🖨 طباعة</button>
 </section>
-
 <section id="page-stats" class="card hidden">
 <h2>الإحصائيات</h2>
 <div class="filters">
@@ -124,37 +122,31 @@ tbody tr:hover{background:#dcf2ec}
 <br><button class="export" onclick="exportExcel()">تصدير Excel</button>
 </section>
 </div>
-
 <script>
 const API="https://script.google.com/macros/s/AKfycby6eenDUwUXQVCuKPST2xOFA8qRYLrKkGLm7zK3y-4F9oGQLjhsC97Euk3gWRMa_QdO/exec";
 let data=[];
 const $=id=>document.getElementById(id);
-date.value=new Date().toISOString().slice(0,10);
-listDate.value=date.value;
-[...dept.options].forEach(o=>fdept.add(new Option(o.text,o.text)));
-function toast(msg){let t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3200)}
-function counters(){todayCount.textContent=data.filter(x=>String(x["التاريخ"]).slice(0,10)===new Date().toISOString().slice(0,10)).length;allCount.textContent=data.length}
+$('date').value=new Date().toISOString().slice(0,10);
+$('listDate').value=$('date').value;
+[...$('dept').options].forEach(o=>$('fdept').add(new Option(o.text,o.text)));
+function toast(msg){let t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3500)}
+function counters(){$('todayCount').textContent=data.filter(x=>String(x["التاريخ"]).slice(0,10)===new Date().toISOString().slice(0,10)).length;$('allCount').textContent=data.length}
 function showPage(id,btn){document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');['add','list','stats'].forEach(p=>$('page-'+p).classList.toggle('hidden',p!==id));if(id==='stats')render();if(id==='list')renderList()}
-function toggleFields(){let s=service.value;$('box-account').classList.toggle('hidden',s!=='استعلام');$('box-complaint').classList.toggle('hidden',!(s==='شكوى'||s==='إنشاء شكوى'));$('box-request').classList.toggle('hidden',s!=='طلب');$('box-other').classList.toggle('hidden',s!=='خدمات أخرى');$('box-ctype').classList.toggle('hidden',!(s==='استعلام'||s==='إنشاء شكوى'))}
+function toggleFields(){let s=$('service').value;$('box-account').classList.toggle('hidden',s!=='استعلام');$('box-complaint').classList.toggle('hidden',!(s==='شكوى'||s==='إنشاء شكوى'));$('box-request').classList.toggle('hidden',s!=='طلب');$('box-other').classList.toggle('hidden',s!=='خدمات أخرى');$('box-ctype').classList.toggle('hidden',!(s==='استعلام'||s==='إنشاء شكوى'))}
 document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;let fields=[...document.querySelectorAll('#page-add input,#page-add select')].filter(x=>x.offsetParent!==null);let i=fields.indexOf(e.target);if(i>-1){e.preventDefault();(fields[i+1]||document.querySelector('.save')).focus()}});
 async function load(){try{let r=await fetch(API);let j=await r.json();data=Array.isArray(j)?j:[]}catch(e){}counters();render();renderList()}
 async function save(){
-if(!name.value.trim()){toast('برجاء إدخال اسم العميل');name.focus();return}
-let d={"التاريخ":date.value,"اسم العميل":name.value,"رقم التليفون":phone.value,"نوع الخدمة":service.value,"رقم الحساب":account.value,"رقم الشكوى":complaint.value,"رقم الطلب":request.value,"خدمات أخرى":other.value,"المنطقة":region.value,"نوع الشكوى":$('box-ctype').classList.contains('hidden')?'':ctype.value,"القسم المختص":dept.value,"ملاحظات":notes.value};
+if(!$('custName').value.trim()){toast('برجاء إدخال اسم العميل');$('custName').focus();return}
+let d={"التاريخ":$('date').value,"اسم العميل":$('custName').value,"رقم التليفون":$('phone').value,"نوع الخدمة":$('service').value,"رقم الحساب":$('account').value,"رقم الشكوى":$('complaint').value,"رقم الطلب":$('request').value,"خدمات أخرى":$('other').value,"المنطقة":$('region').value,"نوع الشكوى":$('box-ctype').classList.contains('hidden')?'':$('ctype').value,"القسم المختص":$('dept').value,"ملاحظات":$('notes').value};
 data.push(d);counters();render();renderList();
 try{await fetch(API,{method:'POST',mode:'no-cors',body:JSON.stringify(d)})}catch(e){}
 toast('تم الحفظ بنجاح، رقم العميل المسلسل: '+data.length);
-[name,phone,account,complaint,request,other,notes].forEach(x=>x.value='');name.focus();
+['custName','phone','account','complaint','request','other','notes'].forEach(id=>$(id).value='');$('custName').focus();
 }
 function rowHtml(x,i){return `<tr><td class="serial"><span>${i+1}</span></td><td>${x["التاريخ"]||''}</td><td>${x["اسم العميل"]||''}</td><td>${x["رقم التليفون"]||''}</td><td>${x["نوع الخدمة"]==='خدمات أخرى'?(x["خدمات أخرى"]||'خدمات أخرى'):x["نوع الخدمة"]||''}</td><td>${x["رقم الحساب"]||x["رقم الشكوى"]||x["رقم الطلب"]||''}</td><td>${x["المنطقة"]||''}</td><td>${x["نوع الشكوى"]||''}</td><td>${x["القسم المختص"]||''}</td><td>${x["ملاحظات"]||''}</td></tr>`}
-function renderList(){
-let q=listSearch.value.trim();
-let f=data.map((x,i)=>({x,i})).filter(o=>(listMode.value==='all'||String(o.x["التاريخ"]).slice(0,10)===listDate.value)&&(!q||String(o.i+1)===q||JSON.stringify(o.x).includes(q)));
-listCount.textContent=f.length;
-listRows.innerHTML=f.length?f.map(o=>rowHtml(o.x,o.i)).join(''):'<tr><td colspan="10">لا يوجد عملاء في هذا اليوم</td></tr>';
-}
-function filtered(){let days={day:1,week:7,15:15,month:30,all:99999}[period.value];return data.map((x,i)=>({x,i})).filter(o=>{let t=new Date(o.x["التاريخ"]);let ok=period.value==='all'||isNaN(t)||((Date.now()-t)/864e5<days);return ok&&(!fservice.value||o.x["نوع الخدمة"]===fservice.value)&&(!fdept.value||o.x["القسم المختص"]===fdept.value)&&JSON.stringify(o.x).includes(search.value)})}
-function render(){let f=filtered();total.textContent=f.length;s1.textContent=f.filter(o=>o.x["نوع الخدمة"]==='استعلام').length;s2.textContent=f.filter(o=>['شكوى','إنشاء شكوى'].includes(o.x["نوع الخدمة"])).length;s3.textContent=f.filter(o=>o.x["نوع الخدمة"]==='طلب').length;s4.textContent=f.filter(o=>o.x["نوع الخدمة"]==='خدمات أخرى').length;rows.innerHTML=f.slice().reverse().map(o=>rowHtml(o.x,o.i)).join('')}
+function renderList(){let q=$('listSearch').value.trim();let f=data.map((x,i)=>({x,i})).filter(o=>($('listMode').value==='all'||String(o.x["التاريخ"]).slice(0,10)===$('listDate').value)&&(!q||String(o.i+1)===q||JSON.stringify(o.x).includes(q)));$('listCount').textContent=f.length;$('listRows').innerHTML=f.length?f.map(o=>rowHtml(o.x,o.i)).join(''):'<tr><td colspan="10">لا يوجد عملاء في هذا اليوم</td></tr>'}
+function filtered(){let days={day:1,week:7,15:15,month:30,all:99999}[$('period').value];return data.map((x,i)=>({x,i})).filter(o=>{let t=new Date(o.x["التاريخ"]);let ok=$('period').value==='all'||isNaN(t)||((Date.now()-t)/864e5<days);return ok&&(!$('fservice').value||o.x["نوع الخدمة"]===$('fservice').value)&&(!$('fdept').value||o.x["القسم المختص"]===$('fdept').value)&&JSON.stringify(o.x).includes($('search').value)})}
+function render(){let f=filtered();$('total').textContent=f.length;$('s1').textContent=f.filter(o=>o.x["نوع الخدمة"]==='استعلام').length;$('s2').textContent=f.filter(o=>['شكوى','إنشاء شكوى'].includes(o.x["نوع الخدمة"])).length;$('s3').textContent=f.filter(o=>o.x["نوع الخدمة"]==='طلب').length;$('s4').textContent=f.filter(o=>o.x["نوع الخدمة"]==='خدمات أخرى').length;$('rows').innerHTML=f.slice().reverse().map(o=>rowHtml(o.x,o.i)).join('')}
 function exportExcel(){let f=filtered();let cols=["التاريخ","اسم العميل","رقم التليفون","نوع الخدمة","رقم الحساب","رقم الشكوى","رقم الطلب","خدمات أخرى","المنطقة","نوع الشكوى","القسم المختص","ملاحظات"];let csv='\ufeffم,'+cols.join(',')+'\n'+f.map(o=>(o.i+1)+','+cols.map(c=>`"${String(o.x[c]||'').replaceAll('"','""')}"`).join(',')).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='احصائيات-خدمة-العملاء.csv';a.click()}
 toggleFields();load();
 </script>
