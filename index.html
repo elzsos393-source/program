@@ -1,0 +1,106 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WhatsApp Awco | شركة مياه الشرب بالإسكندرية</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{font-family:Cairo,Tahoma;background:#EEF3F8;margin:0;color:#1A2A3A;font-size:18px}
+.top{background:linear-gradient(90deg,#005BAC,#0288D1);padding:18px;box-shadow:0 4px 18px #0002}
+.headerRow{display:flex;align-items:center;justify-content:space-between;gap:15px;max-width:1000px;margin:auto}
+.headerRow img{width:105px;height:105px;object-fit:contain;border-radius:50%;border:4px solid #fff;background:#fff}
+.centerTitle{flex:1;text-align:center;color:#fff}.centerTitle h1{margin:0;font-size:30px}.centerTitle h2,.centerTitle h3{margin:3px 0;color:#FFF3D6}
+.wbox{text-align:center;width:140px;color:#fff;font-weight:900}.wlogo{width:82px;height:82px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:38px;color:#25D366;margin:auto}
+.wrap{max-width:1000px;margin:auto;padding:15px}.tabs{display:flex;gap:10px;flex-wrap:wrap}
+.tabs button{flex:1;min-width:140px;padding:13px;background:#fff;color:#005BAC;border:0;border-radius:18px;font:800 18px Cairo;cursor:pointer;box-shadow:0 3px 10px #0001}
+.tabs button.active{background:#25D366;color:#fff}
+.card{background:#fff;padding:22px;border-radius:24px;box-shadow:0 4px 18px #0001;margin-top:15px}
+.card h3{color:#005BAC;border-bottom:2px solid #EEF3F8;padding-bottom:10px}
+label{font-weight:800;display:block;margin-top:12px}input,select,textarea{width:100%;padding:12px;border:2px solid #E3EAF2;border-radius:14px;font:600 18px Cairo;background:#F7FAFC}
+.btn{width:100%;padding:15px;background:#25D366;color:#fff;border:0;border-radius:16px;font:900 20px Cairo;margin-top:18px;cursor:pointer}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.full{grid-column:1/-1}@media(max-width:600px){.grid2{grid-template-columns:1fr}.full{grid-column:auto}.headerRow img{width:75px;height:75px}.centerTitle h1{font-size:20px}.wbox{width:90px}}
+.statbox{border-radius:16px;padding:22px 10px;text-align:center;box-shadow:0 4px 12px #0001;border-top:5px solid #005BAC}
+.statbox b{font-size:36px;display:block}.statbox span{font-weight:800;color:#444}
+.g1{background:#E8F0FE}.g2{background:#FFF8E1;border-top-color:#F9A11B}.g3{background:#FFF3E0;border-top-color:#EF6C00}.g4{background:#E8F5E9;border-top-color:#2E7D32}
+.g5{background:#E1F5FE;border-top-color:#0288D1}.g6{background:#FCE4EC;border-top-color:#C62828}.g7{background:#F3E5F5;border-top-color:#6A1B9A}.g8{background:#ECEFF1;border-top-color:#546E7A}
+.item{background:#fff;padding:16px;border-radius:20px;margin-top:11px;box-shadow:0 3px 10px #0001;border-right:6px solid #0288D1;position:relative}
+.num{position:absolute;left:12px;top:12px;background:#005BAC;color:#fff;padding:3px 12px;border-radius:20px;font-weight:900}
+.badge{background:#E8F0FE;color:#005BAC;padding:4px 12px;border-radius:20px;font-size:15px;font-weight:800}.badgeRed{background:#FCE4EC;color:#C62828}.badgeOrange{background:#FFF3E0;color:#8A4B00}
+.hidden{display:none}.small{color:#555;line-height:1.9;font-weight:600}
+</style></head><body>
+<div class="top"><div class="headerRow"><img src="https://images.ep4n.net/products/391-1629684631.webp">
+<div class="centerTitle"><h1>شركة مياه الشرب بالإسكندرية</h1><h2>القطاع التجاري</h2><h3>الادارة العامة لخدمة العملاء</h3></div>
+<div class="wbox"><div class="wlogo">W</div>WhatsApp<br>Awco</div></div></div>
+<div class="wrap"><div class="tabs">
+<button class="active" onclick="show('stats',this)">الاحصائيات</button>
+<button onclick="show('add',this)">تسجيل خدمة جديدة</button>
+<button onclick="show('list',this)">سجل الخدمات</button></div>
+
+<div id="sec-stats" class="card"><h3>احصائيات الاقسام</h3><div class="grid2">
+<div><label>الفترة الزمنية</label><select id="period" onchange="render()"><option value="all">كل الفترات</option><option value="day">يومية - اليوم</option><option value="week">اسبوعية - آخر 7 أيام</option><option value="15">كل 15 يوم</option><option value="month">شهرية - آخر 30 يوم</option></select></div>
+<div><label>القسم</label><select id="dept" onchange="render()"><option value="all">جميع الاقسام</option><option>خدمة عملاء</option><option>هندسة</option><option>اشتراكات</option><option>متابعة</option><option>عدادات</option><option>تسويات</option><option>خزينة</option><option>هندسة برونز</option></select></div>
+<div><label>نوع الخدمة</label><select id="serviceFilter" onchange="render()"><option value="all">جميع الخدمات</option><option>استعلام</option><option>تقديم شكوى</option><option>استفسار آخر</option></select></div>
+<div><label>النوع الفرعي</label><select id="subFilter" onchange="render()"><option value="all">جميع الانواع الفرعية</option><option>فاتورة</option><option>شكوى</option><option>طلب</option><option>عادية</option><option>معقدة</option><option>عاجلة</option><option>استفسار آخر</option></select></div></div>
+<h3>حالة الخدمات</h3><div class="grid2">
+<div class="statbox g1"><b id="cAll">0</b><span>اجمالي الخدمات</span></div><div class="statbox g2"><b id="cNew">0</b><span>خدمات جديدة</span></div>
+<div class="statbox g3"><b id="cWait">0</b><span>قيد التنفيذ</span></div><div class="statbox g4"><b id="cDone">0</b><span>تم التنفيذ</span></div></div>
+<h3>تصنيف الحالة</h3><div class="grid2">
+<div class="statbox g5"><b id="cNormal">0</b><span>عادي</span></div><div class="statbox g6"><b id="cUrgent">0</b><span>عاجل</span></div>
+<div class="statbox g7"><b id="cComplex">0</b><span>معقد</span></div><div class="statbox g8"><b id="cClosed">0</b><span>مغلق</span></div></div>
+<p id="loadMsg" style="text-align:center;font-weight:800;color:#005BAC">جاري تحميل الداتا من الشيت...</p></div>
+
+<div id="sec-add" class="card hidden"><h3>تسجيل خدمة جديدة - دوسي Enter للتنقل</h3><div class="grid2">
+<div><label>اسم العميل</label><input id="name"></div><div><label>رقم التليفون</label><input id="phone"></div>
+<div><label>التاريخ</label><input id="dateInput" type="date"></div>
+<div><label>القسم المختص</label><select id="deptAdd"><option>خدمة عملاء</option><option>هندسة</option><option>اشتراكات</option><option>متابعة</option><option>عدادات</option><option>تسويات</option><option>خزينة</option><option>هندسة برونز</option></select></div>
+<div><label>نوع الخدمة</label><select id="service" onchange="onServiceChange()"><option>استعلام</option><option>تقديم شكوى</option><option>استفسار آخر</option></select></div>
+<div id="subWrap"><label>النوع الفرعي</label><select id="subType" onchange="onSubChange()"><option>فاتورة</option><option>شكوى</option><option>طلب</option></select></div>
+<div id="fAccount"><label>رقم الحساب</label><input id="account"></div>
+<div id="fOrder" class="hidden"><label>رقم الطلب</label><input id="orderNo"></div>
+<div id="fComplaint" class="hidden"><label>رقم الشكوى</label><input id="complaint"></div>
+<div><label>المنطقة</label><input id="area"></div>
+<div><label>الحالة</label><select id="status"><option>جديد</option><option>قيد التنفيذ</option><option>تم التنفيذ</option><option>مغلق</option></select></div>
+<div><label>تصنيف الحالة</label><select id="priority"><option>عادي</option><option>عاجل</option><option>معقد</option></select></div>
+<div class="full"><label>الملاحظات</label><textarea id="notes" rows="2"></textarea></div></div>
+<button class="btn" id="saveBtn" onclick="save()">حفظ الخدمة</button></div>
+
+<div id="sec-list" class="hidden"><div class="card"><input id="search" placeholder="بحث بالاسم - الحساب - الطلب - الشكوى - المنطقة - القسم" oninput="render()">
+<p id="listCount" style="text-align:center"></p><button onclick="clearFilters()" style="width:100%;padding:10px;border:0;border-radius:20px;background:#FFF3E0;font:800 16px Cairo;cursor:pointer">مسح كل الفلاتر - عرض كل الخدمات</button></div><div id="list"></div></div>
+</div>
+<script>
+const API="https://script.google.com/macros/s/AKfycby6eenDUwUXQVCuKPST2xOFA8qRYLrKkGLm7zK3y-4F9oGQLjhsC97Euk3gWRMa_QdO/exec";
+let all=[];
+function show(id,btn){document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');['stats','add','list'].forEach(s=>document.getElementById('sec-'+s).classList.add('hidden'));document.getElementById('sec-'+id).classList.remove('hidden')}
+function clearFilters(){period.value='all';dept.value='all';serviceFilter.value='all';subFilter.value='all';search.value='';render()}
+function onServiceChange(){let s=service.value;subWrap.classList.toggle('hidden',s==='استفسار آخر');
+subType.innerHTML=s==='استعلام'?'<option>فاتورة</option><option>شكوى</option><option>طلب</option>':s==='تقديم شكوى'?'<option>عادية</option><option>معقدة</option><option>عاجلة</option>':'<option>استفسار آخر</option>';onSubChange()}
+function onSubChange(){let s=service.value,st=subType.value;
+fAccount.classList.toggle('hidden',!(s==='استعلام'&&st==='فاتورة'));
+fOrder.classList.toggle('hidden',!(s==='استعلام'&&st==='طلب'));
+fComplaint.classList.toggle('hidden',!((s==='استعلام'&&st==='شكوى')||s==='تقديم شكوى'));
+if(s==='تقديم شكوى')priority.value=st==='عاجلة'?'عاجل':st==='معقدة'?'معقد':'عادي';}
+function pick(t,k){let m=(t||'').match(new RegExp(k+':\\s*([^|]*)'));return m?m[1].trim():''}
+function parseRow(r){let n=r["ملاحظات"]||'',p=(r["نوع المشكلة"]||'').split(' - ');
+let pr=['عاجل','معقد','عادي'].find(x=>n.includes(x))||'عادي';
+return {"التاريخ":String(r["التاريخ"]||'').slice(0,10),"اسم العميل":r["اسم العميل"]||'',"رقم التليفون":r["رقم التليفون"]||'',"المنطقة":r["المنطقة"]||'',"نوع الخدمة":p[0]||'',"النوع الفرعي":p[1]||'',"الحالة":r["الحالة"]||'',"القسم":pick(n,'القسم'),"رقم الحساب":pick(n,'الحساب'),"رقم الطلب":pick(n,'الطلب'),"رقم الشكوى":pick(n,'الشكوى'),"تصنيف الحالة":pr,"ملاحظات":n.split('|').slice(4).join('|').trim()||n}}
+async function load(){try{let r=await fetch(API);let rows=await r.json();all=rows.map(parseRow);loadMsg.innerText='الداتا متوصلة بالشيت - '+all.length+' خدمة';render();}
+catch(e){loadMsg.innerText='مش عارف يوصل للشيت، اتأكدي من النت واعملي تحديث';}}
+function inPeriod(d,p){if(p==='all')return true;let diff=(new Date()-new Date(d))/864e5;return p==='day'?diff<1:p==='week'?diff<=7:p==='15'?diff<=15:diff<=30}
+function render(){let q=search.value.toLowerCase();let f=all.filter(x=>JSON.stringify(x).toLowerCase().includes(q)&&inPeriod(x["التاريخ"],period.value));
+if(dept.value!=='all')f=f.filter(x=>x["القسم"]===dept.value);
+if(serviceFilter.value!=='all')f=f.filter(x=>x["نوع الخدمة"]===serviceFilter.value);
+if(subFilter.value!=='all')f=f.filter(x=>x["النوع الفرعي"]===subFilter.value);
+cAll.innerText=f.length;cNew.innerText=f.filter(x=>x["الحالة"]==='جديد').length;cWait.innerText=f.filter(x=>x["الحالة"]==='قيد التنفيذ').length;
+cDone.innerText=f.filter(x=>x["الحالة"]==='تم التنفيذ').length;cClosed.innerText=f.filter(x=>x["الحالة"]==='مغلق').length;
+cNormal.innerText=f.filter(x=>x["تصنيف الحالة"]==='عادي').length;cUrgent.innerText=f.filter(x=>x["تصنيف الحالة"]==='عاجل').length;cComplex.innerText=f.filter(x=>x["تصنيف الحالة"]==='معقد').length;
+listCount.innerText='عدد الخدمات المعروضة: '+f.length+' من اصل '+all.length;
+list.innerHTML=f.length?f.slice().reverse().map((x,i)=>`<div class="item"><span class="num">#${f.length-i}</span><b>${x["اسم العميل"]}</b> <span class="badge">${x["نوع الخدمة"]} - ${x["النوع الفرعي"]} - ${x["الحالة"]}</span> <span class="badge ${x["تصنيف الحالة"]==='عاجل'?'badgeRed':x["تصنيف الحالة"]==='معقد'?'badgeOrange':''}">${x["تصنيف الحالة"]}</span><br><span class="small">القسم: ${x["القسم"]} | التليفون: ${x["رقم التليفون"]}<br>رقم الحساب: ${x["رقم الحساب"]||'-'} | رقم الطلب: ${x["رقم الطلب"]||'-'} | رقم الشكوى: ${x["رقم الشكوى"]||'-'} | المنطقة: ${x["المنطقة"]||'-'}<br>ملاحظات: ${x["ملاحظات"]||''}<br>التاريخ: ${x["التاريخ"]}</span></div>`).join(''):'<div class="item">لا توجد خدمات بعد</div>'}
+async function save(){if(!name.value.trim()){alert('يرجى ادخال اسم العميل');return}
+saveBtn.innerText='جاري الحفظ في الشيت...';
+let d={"التاريخ":dateInput.value||new Date().toISOString().slice(0,10),"اسم العميل":name.value.trim(),"رقم التليفون":phone.value,"المنطقة":area.value,"نوع المشكلة":service.value+' - '+subType.value,"الحالة":status.value,"ملاحظات":'القسم: '+deptAdd.value+' | الحساب: '+account.value+' | الطلب: '+orderNo.value+' | الشكوى: '+complaint.value+' | '+priority.value+' | '+notes.value};
+await fetch(API,{method:'POST',body:JSON.stringify(d)});
+name.value=phone.value=account.value=orderNo.value=complaint.value=area.value=notes.value='';search.value='';saveBtn.innerText='حفظ الخدمة';
+alert('تم حفظ الخدمة في الشيت');await load();show('list',document.querySelectorAll('.tabs button')[2]);}
+dateInput.value=new Date().toISOString().slice(0,10);onServiceChange();load();
+document.addEventListener('keydown',function(e){if(e.key!=='Enter'||e.shiftKey)return;let el=document.activeElement,box=document.getElementById('sec-add');
+if(!el||!box.contains(el))return;e.preventDefault();e.stopImmediatePropagation();
+let fields=[...box.querySelectorAll('input,select,textarea')].filter(x=>x.offsetParent!==null);let i=fields.indexOf(el);
+if(i<fields.length-1){fields[i+1].focus();if(fields[i+1].select)fields[i+1].select()}else saveBtn.click();},true);
+</script></body></html>
