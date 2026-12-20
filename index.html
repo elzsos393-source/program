@@ -209,3 +209,12 @@ document.addEventListener('click',e=>{
 if(e.target.id==='saveBtn'){let p=document.getElementById('phone');
 if(p&&p.value&&document.body.innerText.includes(p.value)&&!confirm('الرقم ده متسجل قبل كده، أكمل حفظ؟')){e.preventDefault();e.stopImmediatePropagation();}}},true);
 </script>
+<script>
+function waFix(){document.querySelectorAll('tr').forEach(el=>{
+let m=el.innerText.match(/1[0-9]{9}/);
+if(m&&!el.querySelector('.waicon')){
+let a=document.createElement('a');a.className='waicon';a.innerText='✆';a.target='_blank';
+a.href='https://wa.me/20'+m[0];
+let cell=el.querySelector('td:last-child')||el;cell.appendChild(a);}})}
+new MutationObserver(waFix).observe(document.body,{childList:true,subtree:true});waFix();
+</script>
