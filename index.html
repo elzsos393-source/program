@@ -63,6 +63,12 @@ tbody tr:hover{background:#e8f4fc}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,#2b8fc7,#7fc4e8,#cdeaf9);border-radius:999px}
 #toast{position:fixed;top:20px;left:50%;transform:translate(-50%,-90px);background:linear-gradient(90deg,#1e8a70,#2fbf71);color:#fff;padding:12px 30px;border-radius:999px;font-size:18px;font-weight:800;box-shadow:0 12px 28px #0004;transition:.35s;z-index:99}
 #toast.show{transform:translate(-50%,0)}
+html,body{overflow-x:hidden!important;width:100%!important}
+header{background:linear-gradient(90deg,#7EC8F2,#DFF3FF 55%,#ffffff)!important;position:sticky!important;top:0!important;z-index:999!important;width:100%!important;box-shadow:0 3px 14px #0002!important}
+header *{color:#005BAC!important}
+.wrap{max-width:100%!important;width:100%!important}
+.smallbtn{padding:5px 12px!important;font-size:14px!important;border-radius:12px!important}
+.waicon{display:inline-flex;width:38px;height:38px;border-radius:50%;background:#25D366;color:#fff!important;align-items:center;justify-content:center;font-size:21px;text-decoration:none;margin:4px;vertical-align:middle;box-shadow:0 2px 8px #0003}
 @media(max-width:900px){.grid,.filters,.chart{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}.logo{width:72px}.circle{width:58px;height:58px}.circle img{width:55px;height:55px}.wa{width:40px;height:40px}.wa svg{width:28px;height:28px}.title h1{font-size:17px}.title h2{font-size:14px}.title h3{font-size:12px}}
 @media print{body{overflow:visible;height:auto}.tabs,.filters,.export,.act,#toast,.today{display:none!important}.wrap{margin:0;padding:0}.card{box-shadow:none;border:0;overflow:visible}.tablebox{max-height:none;overflow:visible}header{box-shadow:none}}
 </style>
@@ -174,47 +180,17 @@ function bars(el,f,key){let counts={};f.forEach(o=>{let k=o.x[key]||'غير مح
 function render(){let f=filtered();$('total').textContent=f.length;$('s1').textContent=f.filter(o=>o.x["نوع الخدمة"]==='استعلام').length;$('s2').textContent=f.filter(o=>['شكوى','إنشاء شكوى'].includes(o.x["نوع الخدمة"])).length;$('s3').textContent=f.filter(o=>o.x["نوع الخدمة"]==='طلب').length;$('s4').textContent=f.filter(o=>o.x["نوع الخدمة"]==='خدمات أخرى').length;bars('chartService',f,"نوع الخدمة");bars('chartDept',f,"القسم المختص");$('rows').innerHTML=f.slice().reverse().map(o=>rowHtml(o.x,o.i)).join('')}
 function printReport(){$('listMode').value='day';$('listDate').value=todayStr();renderList();window.print()}
 function exportExcel(){let f=filtered();let cols=["التاريخ","اسم العميل","رقم التليفون","نوع الخدمة","رقم الحساب","رقم الشكوى","رقم الطلب","خدمات أخرى","المنطقة","نوع الشكوى","القسم المختص","ملاحظات"];let csv='\ufeffم,'+cols.join(',')+'\n'+f.map(o=>(o.i+1)+','+cols.map(c=>`"${String(o.x[c]||'').replaceAll('"','""')}"`).join(',')).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='احصائيات-خدمة-العملاء.csv';a.click()}
-toggleFields();load();
+function chic(){
+document.querySelectorAll('button').forEach(b=>{if(/تعديل|حذف/.test(b.innerText))b.classList.add('smallbtn')});
+document.querySelectorAll('tbody tr').forEach(el=>{
+let m=el.innerText.match(/01[0-9]{9}|1[0-9]{9}/);
+if(m&&!el.querySelector('.waicon')){
+let num=m[0].startsWith('0')?'2'+m[0]:'20'+m[0];
+let a=document.createElement('a');a.className='waicon';a.innerText='✆';a.target='_blank';
+a.href='https://wa.me/'+num;
+let cell=el.querySelector('td:last-child')||el;cell.appendChild(a);}})}
+new MutationObserver(chic).observe(document.body,{childList:true,subtree:true});
+toggleFields();load();chic();
 </script>
 </body>
 </html>
-<style>
-html,body{overflow-x:hidden!important;width:100%!important}
-.top,header{background:linear-gradient(90deg,#7EC8F2,#DFF3FF 55%,#ffffff)!important;position:sticky!important;top:0!important;z-index:999!important;width:100%!important;box-shadow:0 3px 14px #0002!important}
-.top *,header *{color:#005BAC!important}
-.wrap{max-width:100%!important;width:100%!important}
-.statbox{background:#fff!important}
-.g1 b{color:#005BAC}.g2 b{color:#F9A11B}.g3 b{color:#EF6C00}.g4 b{color:#2E7D32}.g5 b{color:#0288D1}.g6 b{color:#C62828}.g7 b{color:#6A1B9A}.g8 b{color:#546E7A}
-.smallbtn{padding:5px 12px!important;font-size:14px!important;border-radius:12px!important}
-.waicon{display:inline-flex;width:38px;height:38px;border-radius:50%;background:#25D366;color:#fff!important;align-items:center;justify-content:center;font-size:21px;text-decoration:none;margin:4px;vertical-align:middle;box-shadow:0 2px 8px #0003}
-#exportBtn{width:100%;padding:12px;border:0;border-radius:16px;background:#005BAC;color:#fff;font:800 17px Cairo;cursor:pointer;margin-top:10px}
-</style>
-<script>
-function chic(){
-document.querySelectorAll('button').forEach(b=>{if(/تعديل|حذف/.test(b.innerText))b.classList.add('smallbtn')});
-document.querySelectorAll('.item,tr,li').forEach(el=>{
-let m=el.innerText.match(/01[0-9]{9}/);
-if(m&&!el.querySelector('.waicon')){
-let a=document.createElement('a');a.className='waicon';a.innerText='✆';a.target='_blank';
-a.href='https://wa.me/2'+m[0];el.appendChild(a);}});
-let list=document.getElementById('sec-list');
-if(list&&!document.getElementById('exportBtn')){
-let b=document.createElement('button');b.id='exportBtn';b.innerText='تصدير السجل Excel';
-b.onclick=()=>{let rows=[...document.querySelectorAll('.item')].map(x=>'"'+x.innerText.replace(/"/g,'""').replace(/\n/g,' | ')+'"');
-let blob=new Blob(['\ufeff'+rows.join('\n')],{type:'text/csv;charset=utf-8'});
-let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='clients.csv';a.click();};
-list.appendChild(b);}}
-new MutationObserver(chic).observe(document.body,{childList:true,subtree:true});chic();
-document.addEventListener('click',e=>{
-if(e.target.id==='saveBtn'){let p=document.getElementById('phone');
-if(p&&p.value&&document.body.innerText.includes(p.value)&&!confirm('الرقم ده متسجل قبل كده، أكمل حفظ؟')){e.preventDefault();e.stopImmediatePropagation();}}},true);
-</script>
-<script>
-function waFix(){document.querySelectorAll('tr').forEach(el=>{
-let m=el.innerText.match(/1[0-9]{9}/);
-if(m&&!el.querySelector('.waicon')){
-let a=document.createElement('a');a.className='waicon';a.innerText='✆';a.target='_blank';
-a.href='https://wa.me/20'+m[0];
-let cell=el.querySelector('td:last-child')||el;cell.appendChild(a);}})}
-new MutationObserver(waFix).observe(document.body,{childList:true,subtree:true});waFix();
-</script>
